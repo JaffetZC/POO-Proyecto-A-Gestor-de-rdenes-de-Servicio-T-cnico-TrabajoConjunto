@@ -9,7 +9,7 @@ package modelo;
  * @author Usuario
  */
 public abstract class EquipoReparacion {
-    private String codigoOrden;//(String autogenerado, ej. 'ORD-101
+    private String codigoOrden;//(String autogenerado, ej. 'ORD-101)
     private String nombreCliente;//String no vacío
     private String fallaReportada; //String mínimo 5 caracteres
     private String estado;//valores: 'RECIBIDO', 'EN_DIAGNOSTICO', 'LISTO_ENTREGA'; inicia siempre en 'RECIBIDO'
@@ -29,11 +29,13 @@ public abstract class EquipoReparacion {
         }else{
         }
         this.fallaReportada = fallaReportada;
-        this.estado = estado;
+        this.estado = "RECIBIDO";
         this.urgencia = urgencia;
         this.horasManoObra = horasManoObra;
         this.respaldoDatos = respaldoDatos;
         this.limpiezaInterna = limpiezaInterna;
     }
+    
+    
     
 }
