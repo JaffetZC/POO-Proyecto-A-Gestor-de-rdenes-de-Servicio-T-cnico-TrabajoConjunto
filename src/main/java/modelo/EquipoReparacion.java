@@ -36,6 +36,8 @@ public abstract class EquipoReparacion {
         this.limpiezaInterna = limpiezaInterna;
     }
     
+    //Metodos abstractos
+    public abstract double calcularPresupuesto();
     
-    
+    public abstract String getEspecificacionTecnica();
 }
