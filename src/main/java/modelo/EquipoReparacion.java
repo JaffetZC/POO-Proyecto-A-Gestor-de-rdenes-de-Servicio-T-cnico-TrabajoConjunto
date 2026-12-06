@@ -14,14 +14,24 @@ public abstract class EquipoReparacion {
     private final String codigoOrden;//(String autogenerado, ej. 'ORD-101)
     private String nombreCliente;//String no vacío
     private String fallaReportada; //String mínimo 5 caracteres
-    private List<String> estado;//valores: 'RECIBIDO', 'EN_DIAGNOSTICO', 'LISTO_ENTREGA'; inicia siempre en 'RECIBIDO'
-    private List<String> urgencia;//'NORMAL', 'PRIORITARIO', 'GARANTIA'
-    int horasManoObra; //(int entre 1 y 40)
+    public enum Estado {
+    RECIBIDO,
+    EN_DIAGNOSTICO,
+    LISTO_ENTREGA
+    }
+    private Estado estado;
+    public enum Urgencia {
+    NORMAL,
+    PRIORITARIO,
+    GARANTIA
+    }
+    private Urgencia urgencia;//'NORMAL', 'PRIORITARIO', 'GARANTIA'
+    private int horasManoObra; //(int entre 1 y 40)
     private boolean respaldoDatos;
     private boolean limpiezaInterna;
     public int cont = 101;
 
-    public EquipoReparacion(String codigoOrden, String nombreCliente, String fallaReportada, String estado, String urgencia, int horasManoObra, boolean respaldoDatos, boolean limpiezaInterna) {
+    public EquipoReparacion(String codigoOrden, String nombreCliente, String fallaReportada, Estado estado, Urgencia urgencia, int horasManoObra, boolean respaldoDatos, boolean limpiezaInterna) {
         this.codigoOrden = "ORD-"+ cont++;
         if(nombreCliente == null || nombreCliente.trim().isEmpty()){
             throw new IllegalArgumentException("El nombre no puede estar vacío");
@@ -34,12 +44,8 @@ public abstract class EquipoReparacion {
         }else{
             this.fallaReportada = fallaReportada;
         }
-        this.estado.add("RECIBIDO");
-        this.estado.add("EN_DIAGNOSTICO");
-        this.estado.add("LISTO_ENTREGA");
-        this.urgencia.add("NORMAL");
-        this.urgencia.add("PRIORITARIO");
-        this.urgencia.add("GARANTIA");
+        this.estado = estado;
+        this.urgencia = urgencia;
         if(horasManoObra < 1 || horasManoObra > 40)
         {
             throw new IllegalArgumentException("el numero de horas debe de estar entre 1 y 40");
@@ -47,12 +53,74 @@ public abstract class EquipoReparacion {
         else{
         this.horasManoObra = horasManoObra;
         }
-        this.respaldoDatos = true;
-        this.limpiezaInterna = true;
+        this.respaldoDatos = respaldoDatos;
+        this.limpiezaInterna = limpiezaInterna;
+    }
+
+    public String getCodigoOrden() {
+        return codigoOrden;
+    }
+
+    public String getNombreCliente() {
+        return nombreCliente;
+    }
+
+    public String getFallaReportada() {
+        return fallaReportada;
+    }
+
+    public Estado getEstado() {
+        return estado;
+    }
+
+    public Urgencia getUrgencia() {
+        return urgencia;
+    }
+
+    public int getHorasManoObra() {
+        return horasManoObra;
+    }
+
+    public boolean isRespaldoDatos() {
+        return respaldoDatos;
+    }
+
+    public boolean isLimpiezaInterna() {
+        return limpiezaInterna;
+    }
+
+    public int getCont() {
+        return cont;
     }
     
     //Metodos abstractos
     public abstract double calcularPresupuesto();
-    
     public abstract String getEspecificacionTecnica();
+    
+    public double calcularServiciosAdicionales(){
+        double total = 0;
+
+    if (isRespaldoDatos()) {
+        total += 200;
+    }
+
+    if (isLimpiezaInterna()) {
+        total += 150;
+    }
+
+    return total;
+    }
+    protected double aplicarUrgencia(double subtotal) {
+
+    if (getUrgencia() == Urgencia.GARANTIA) {
+        return 0.0;
+    }
+
+    if (getUrgencia() == Urgencia.PRIORITARIO) {
+        return subtotal * 1.25;
+    }
+
+    return subtotal;
 }
+}
+

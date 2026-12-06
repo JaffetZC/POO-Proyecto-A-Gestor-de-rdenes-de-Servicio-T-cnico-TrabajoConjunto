@@ -12,7 +12,7 @@ public class Smartphone extends EquipoReparacion{
     String sistemaOperativo;
     boolean cambioPantalla;
 
-    public Smartphone(String codigoOrden, String nombreCliente, String fallaReportada, String estado, String urgencia,
+    public Smartphone(String codigoOrden, String nombreCliente, String fallaReportada, Estado estado, Urgencia urgencia,
             int horasManoObra, boolean respaldoDatos, boolean limpiezaInterna, String sistemaOperativo, boolean cambioPantalla) {
         super(codigoOrden, nombreCliente, fallaReportada, estado, urgencia, horasManoObra, respaldoDatos, limpiezaInterna);
         this.sistemaOperativo = sistemaOperativo;
@@ -21,19 +21,19 @@ public class Smartphone extends EquipoReparacion{
 
     @Override
     public double calcularPresupuesto() {
-      int precio = 0;
-      for(int i = 0; i<=horasManoObra;i++ ){
-          precio = precio + 250;
-        }
-      if(cambioPantalla){
-          precio = precio+1800;
-      }
-        System.out.print("El total a pagar es de: ");
-        return precio;
+       double subtotal = 250 * getHorasManoObra();
+
+    if (cambioPantalla) {
+        subtotal += 1800;
     }
 
+    subtotal += calcularServiciosAdicionales();
+
+    return aplicarUrgencia(subtotal);
+}
     @Override
     public String getEspecificacionTecnica() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return "Sistema operativo: " + sistemaOperativo
+            + ", cambio de pantalla: " + cambioPantalla;
     }
 }
