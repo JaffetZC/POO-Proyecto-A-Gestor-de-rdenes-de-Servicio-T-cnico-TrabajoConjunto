@@ -4,36 +4,51 @@
  */
 package modelo;
 
+import java.util.List;
+
 /**
  *
  * @author Usuario
  */
 public abstract class EquipoReparacion {
-    private String codigoOrden;//(String autogenerado, ej. 'ORD-101)
+    private final String codigoOrden;//(String autogenerado, ej. 'ORD-101)
     private String nombreCliente;//String no vacío
     private String fallaReportada; //String mínimo 5 caracteres
-    private String estado;//valores: 'RECIBIDO', 'EN_DIAGNOSTICO', 'LISTO_ENTREGA'; inicia siempre en 'RECIBIDO'
-    private String urgencia;//'NORMAL', 'PRIORITARIO', 'GARANTIA'
-    private int horasManoObra; //(int entre 1 y 40)
+    private List<String> estado;//valores: 'RECIBIDO', 'EN_DIAGNOSTICO', 'LISTO_ENTREGA'; inicia siempre en 'RECIBIDO'
+    private List<String> urgencia;//'NORMAL', 'PRIORITARIO', 'GARANTIA'
+    int horasManoObra; //(int entre 1 y 40)
     private boolean respaldoDatos;
     private boolean limpiezaInterna;
+    public int cont = 101;
 
     public EquipoReparacion(String codigoOrden, String nombreCliente, String fallaReportada, String estado, String urgencia, int horasManoObra, boolean respaldoDatos, boolean limpiezaInterna) {
-        this.codigoOrden = codigoOrden;
-        if(nombreCliente == null){
-            nombreCliente = "";
+        this.codigoOrden = "ORD-"+ cont++;
+        if(nombreCliente == null || nombreCliente.trim().isEmpty()){
+            throw new IllegalArgumentException("El nombre no puede estar vacío");
         }
-        this.nombreCliente = nombreCliente;
-        if(fallaReportada.length()<5){
-            throw new Error("el reporte debe de ser de 5 caracteres o mas");
+        else{
+            this.nombreCliente = nombreCliente;
+        }
+        if(fallaReportada == null || fallaReportada.trim().length()<5){
+            throw new IllegalArgumentException("el reporte debe de ser de 5 caracteres o mas");
         }else{
+            this.fallaReportada = fallaReportada;
         }
-        this.fallaReportada = fallaReportada;
-        this.estado = "RECIBIDO";
-        this.urgencia = urgencia;
+        this.estado.add("RECIBIDO");
+        this.estado.add("EN_DIAGNOSTICO");
+        this.estado.add("LISTO_ENTREGA");
+        this.urgencia.add("NORMAL");
+        this.urgencia.add("PRIORITARIO");
+        this.urgencia.add("GARANTIA");
+        if(horasManoObra < 1 || horasManoObra > 40)
+        {
+            throw new IllegalArgumentException("el numero de horas debe de estar entre 1 y 40");
+        }
+        else{
         this.horasManoObra = horasManoObra;
-        this.respaldoDatos = respaldoDatos;
-        this.limpiezaInterna = limpiezaInterna;
+        }
+        this.respaldoDatos = true;
+        this.limpiezaInterna = true;
     }
     
     //Metodos abstractos

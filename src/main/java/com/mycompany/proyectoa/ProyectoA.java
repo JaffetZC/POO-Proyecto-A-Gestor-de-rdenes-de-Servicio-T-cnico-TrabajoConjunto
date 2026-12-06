@@ -4,7 +4,6 @@
 
 package com.mycompany.proyectoa;
 import Vista.FrmTechRepair;
-
 /**
  *
  * @author mejia
@@ -15,5 +14,6 @@ public class ProyectoA {
         
         FrmTechRepair pantalla = new FrmTechRepair();
         pantalla.setVisible(true);
+        
     }
 }
