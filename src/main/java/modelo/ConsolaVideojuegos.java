@@ -11,9 +11,8 @@ package modelo;
 public class ConsolaVideojuegos extends EquipoReparacion{
     int cantidadControles;
 
-    public ConsolaVideojuegos(String codigoOrden, String nombreCliente, String fallaReportada, Estado estado, Urgencia urgencia,
-            int horasManoObra, boolean respaldoDatos, boolean limpiezaInterna, int cantidadControles) {
-        super(codigoOrden, nombreCliente, fallaReportada, estado, urgencia, horasManoObra, respaldoDatos, limpiezaInterna);
+    public ConsolaVideojuegos(String nombreCliente, String fallaReportada, int cantidadControles) {
+        super(nombreCliente, fallaReportada);
         if(cantidadControles < 1 || cantidadControles > 4 ){
             throw new IllegalArgumentException("cantidad invalida de controles");
         }

@@ -12,9 +12,8 @@ public class Smartphone extends EquipoReparacion{
     String sistemaOperativo;
     boolean cambioPantalla;
 
-    public Smartphone(String codigoOrden, String nombreCliente, String fallaReportada, Estado estado, Urgencia urgencia,
-            int horasManoObra, boolean respaldoDatos, boolean limpiezaInterna, String sistemaOperativo, boolean cambioPantalla) {
-        super(codigoOrden, nombreCliente, fallaReportada, estado, urgencia, horasManoObra, respaldoDatos, limpiezaInterna);
+    public Smartphone(String nombreCliente, String fallaReportada, String sistemaOperativo, boolean cambioPantalla) {
+        super(nombreCliente, fallaReportada);
         this.sistemaOperativo = sistemaOperativo;
         this.cambioPantalla = cambioPantalla;
     }

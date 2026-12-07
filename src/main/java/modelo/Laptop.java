@@ -12,9 +12,8 @@ public class Laptop extends EquipoReparacion{
     boolean esGamer;
     boolean requiereRepuestoImportado;
 
-    public Laptop(String codigoOrden, String nombreCliente, String fallaReportada, Estado estado, Urgencia urgencia,
-            int horasManoObra, boolean respaldoDatos, boolean limpiezaInterna, boolean esGamer, boolean requiereRepuestoImportado) {
-        super(codigoOrden, nombreCliente, fallaReportada, estado, urgencia, horasManoObra, respaldoDatos, limpiezaInterna);
+    public Laptop(String nombreCliente, String fallaReportada, boolean esGamer, boolean requiereRepuestoImportado) {
+        super(nombreCliente, fallaReportada);
         this.esGamer = esGamer;
         this.requiereRepuestoImportado = requiereRepuestoImportado;
     }

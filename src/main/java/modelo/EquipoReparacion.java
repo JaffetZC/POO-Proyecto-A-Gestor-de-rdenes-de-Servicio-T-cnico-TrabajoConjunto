@@ -27,11 +27,12 @@ public abstract class EquipoReparacion {
     }
     private Urgencia urgencia;//'NORMAL', 'PRIORITARIO', 'GARANTIA'
     private int horasManoObra; //(int entre 1 y 40)
+
     private boolean respaldoDatos;
     private boolean limpiezaInterna;
     public int cont = 101;
 
-    public EquipoReparacion(String codigoOrden, String nombreCliente, String fallaReportada, Estado estado, Urgencia urgencia, int horasManoObra, boolean respaldoDatos, boolean limpiezaInterna) {
+    public EquipoReparacion(String nombreCliente, String fallaReportada) {
         this.codigoOrden = "ORD-"+ cont++;
         if(nombreCliente == null || nombreCliente.trim().isEmpty()){
             throw new IllegalArgumentException("El nombre no puede estar vacío");
@@ -45,15 +46,26 @@ public abstract class EquipoReparacion {
             this.fallaReportada = fallaReportada;
         }
         this.estado = estado;
+
+    }    
+    public void setUrgencia(Urgencia urgencia) {
         this.urgencia = urgencia;
-        if(horasManoObra < 1 || horasManoObra > 40)
+    }
+
+    public void setHorasManoObra(int horasManoObra) {
+         if(horasManoObra < 1 || horasManoObra > 40)
         {
             throw new IllegalArgumentException("el numero de horas debe de estar entre 1 y 40");
-        }
-        else{
+        }else{
         this.horasManoObra = horasManoObra;
         }
+    }
+
+    public void setRespaldoDatos(boolean respaldoDatos) {
         this.respaldoDatos = respaldoDatos;
+    }
+
+    public void setLimpiezaInterna(boolean limpiezaInterna) {
         this.limpiezaInterna = limpiezaInterna;
     }
 
