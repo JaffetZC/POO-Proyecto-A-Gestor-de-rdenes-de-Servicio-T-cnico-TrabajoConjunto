@@ -126,6 +126,7 @@ public class FrmTechRepair extends javax.swing.JFrame {
         jbtnRegistrar.addActionListener(this::jbtnRegistrarActionPerformed);
 
         jbtnAvanzar.setText("Avanzar Estado");
+        jbtnAvanzar.addActionListener(this::jbtnAvanzarActionPerformed);
 
         jlblRecaudacion.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
         jlblRecaudacion.setText("0.00");
@@ -334,6 +335,28 @@ public class FrmTechRepair extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Datos invalidos", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_jbtnRegistrarActionPerformed
+
+    private void jbtnAvanzarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbtnAvanzarActionPerformed
+        // TODO add your handling code here:
+        int fila = TablaOrdenes.getSelectedRow();
+        if (fila == -1){
+            JOptionPane.showMessageDialog(this, "Seleccione una orden en la tabla.");
+            return;
+        }
+        String codigo = model.getValueAt(fila, 0).toString();
+        
+        for (EquipoReparacion e : ordenes){
+            if(e.getCodigoOrden().equals(codigo)){
+                if (e.getEstado()== Estado.LISTO_ENTREGA){
+                    JOptionPane.showMessageDialog(this, "La orden ya esta lista");
+                } else {
+                    e.avanzarEstado();
+                    refrescarTabla();
+                }
+                
+            }
+        }
+    }//GEN-LAST:event_jbtnAvanzarActionPerformed
 
     /**
      * @param args the command line arguments

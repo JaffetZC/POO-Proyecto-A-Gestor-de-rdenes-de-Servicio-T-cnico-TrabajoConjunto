@@ -30,7 +30,7 @@ public abstract class EquipoReparacion {
 
     private boolean respaldoDatos;
     private boolean limpiezaInterna;
-    public int cont = 101;
+    public static int cont = 101;
 
     public EquipoReparacion(String nombreCliente, String fallaReportada) {
         this.codigoOrden = "ORD-"+ cont++;
@@ -45,7 +45,7 @@ public abstract class EquipoReparacion {
         }else{
             this.fallaReportada = fallaReportada;
         }
-        this.estado = estado;
+        this.estado = Estado.RECIBIDO;
 
     }    
     public void setUrgencia(Urgencia urgencia) {
@@ -103,6 +103,17 @@ public abstract class EquipoReparacion {
 
     public int getCont() {
         return cont;
+    }
+    
+    //Metodo para avanzar Estado
+    public void avanzarEstado(){
+        if(estado == Estado.RECIBIDO){
+            estado = Estado.EN_DIAGNOSTICO;
+        } else if(estado == Estado.EN_DIAGNOSTICO){
+            estado = Estado.LISTO_ENTREGA;
+        } else {
+            throw new IllegalStateException("La orden ya está lista para entrega.");
+        }
     }
     
     //Metodos abstractos
