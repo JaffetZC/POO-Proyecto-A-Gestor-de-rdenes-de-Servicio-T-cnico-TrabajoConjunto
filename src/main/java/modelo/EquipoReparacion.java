@@ -33,7 +33,7 @@ public abstract class EquipoReparacion {
     public static int cont = 101;
 
     public EquipoReparacion(String nombreCliente, String fallaReportada) {
-        this.codigoOrden = "ORD-"+ cont++;
+
         if(nombreCliente == null || nombreCliente.trim().isEmpty()){
             throw new IllegalArgumentException("El nombre no puede estar vacío");
         }
@@ -46,6 +46,8 @@ public abstract class EquipoReparacion {
             this.fallaReportada = fallaReportada;
         }
         this.estado = Estado.RECIBIDO;
+        
+        this.codigoOrden = "ORD-"+ cont++;
 
     }    
     public void setUrgencia(Urgencia urgencia) {
