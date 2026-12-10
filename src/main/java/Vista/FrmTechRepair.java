@@ -10,6 +10,7 @@ import modelo.EquipoReparacion.Urgencia;
 import modelo.EquipoReparacion.Estado;
 import modelo.Laptop;
 import modelo.Smartphone;
+import servicio.GestorTaller;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -22,7 +23,8 @@ import modelo.Smartphone;
 public class FrmTechRepair extends javax.swing.JFrame {
     
     private DefaultTableModel model;
-    private List<EquipoReparacion> ordenes = new ArrayList<>();
+    private final List<EquipoReparacion> ordenes = new ArrayList<>();
+    private final GestorTaller gestor = new GestorTaller();
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmTechRepair.class.getName());
 
     /**
@@ -331,7 +333,7 @@ public class FrmTechRepair extends javax.swing.JFrame {
             refrescarTabla();
             limpiarFormulario();
         }
-        catch(Exception ex){
+        catch(IllegalArgumentException ex){
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Datos invalidos", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_jbtnRegistrarActionPerformed
@@ -347,13 +349,14 @@ public class FrmTechRepair extends javax.swing.JFrame {
         
         for (EquipoReparacion e : ordenes){
             if(e.getCodigoOrden().equals(codigo)){
-                if (e.getEstado()== Estado.LISTO_ENTREGA){
-                    JOptionPane.showMessageDialog(this, "La orden ya esta lista");
-                } else {
+                try{
                     e.avanzarEstado();
                     refrescarTabla();
                 }
-                
+                catch (IllegalArgumentException ex){
+                    JOptionPane.showMessageDialog(this, ex.getMessage());
+                }
+                break;
             }
         }
     }//GEN-LAST:event_jbtnAvanzarActionPerformed
@@ -422,23 +425,28 @@ public class FrmTechRepair extends javax.swing.JFrame {
             jchkRepuestoImportado.setSelected(false);
         }
         if(!consola){
-            jspnControles.setValue(0);
+            jspnControles.setValue(1);
         }
     }
-    private void refrescarTabla(){
+    private void refrescarTabla(){//**********
         model.setRowCount(0);
+       
+        double total = 0.00;
+        for (EquipoReparacion e : ordenes){
+            total += e.calcularPresupuesto();
+        }
         
         String filtro = jcmbFiltro.getSelectedItem().toString();
-        double total = 0.00;
-        
-        for(EquipoReparacion e : ordenes){
-            total = e.calcularPresupuesto();
-            if("TODOS".equals(filtro)|| e.getEstado().name().equals(filtro)){
-                model.addRow(new Object []{e.getCodigoOrden(), e.getNombreCliente(), e.getClass().getSimpleName(), e.getEspecificacionTecnica(), e.getUrgencia(), e.getEstado(),
-                String.format("L %.2f",e.calcularPresupuesto())});
-            }
-            jlblRecaudacion.setText("L "+ total);
+        for(EquipoReparacion e : gestor.filtrarPorEstado(ordenes, filtro)){
+            model.addRow(new Object[]{e.getCodigoOrden(),
+            e.getNombreCliente(),
+            e.getClass().getSimpleName(),
+            e.getEspecificacionTecnica(),
+            e.getUrgencia(),
+            e.getEstado(),
+            String.format("L %.2f", e.calcularPresupuesto())});
         }
+        jlblRecaudacion.setText(String.format("L %.2f",total));
     }
     
     private void limpiarFormulario(){
@@ -447,6 +455,9 @@ public class FrmTechRepair extends javax.swing.JFrame {
         jrbNormal.setSelected(true);
         jchkRespaldo.setSelected(false);
         jchkLimpieza.setSelected(false);
+        jchkPantalla.setSelected(false);
+        jchkLaptopGamer.setSelected(false);
+        jchkRepuestoImportado.setSelected(false);
         jspnHoras.setValue(1);
         mostrarControles();
     }
